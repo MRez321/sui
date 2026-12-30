@@ -13,6 +13,7 @@ import {
   Globe,
   ListChecks,
   ListFilter,
+  Library,
   LogOut,
   Menu,
   Scale,
@@ -42,6 +43,10 @@ import { SettingsView, UsersView } from './components/AdminSettingsView';
 import { ApiExplorerView } from './components/ApiExplorerView';
 import { ToastMessage, ToastStack } from './components/UiPrimitives';
 
+const DocsView = React.lazy(() =>
+  import('./components/DocsView').then((m) => ({ default: m.DocsView }))
+);
+
 // Attach deterministic sandbox transport so Demo mode works seamlessly offline
 api.setDemoTransport(createDemoTransport());
 
@@ -61,7 +66,8 @@ type ViewKey =
   | 'whitelist'
   | 'settings'
   | 'users'
-  | 'api-explorer';
+  | 'api-explorer'
+  | 'docs';
 
 const NAV_GROUPS: Array<{
   label: string;
@@ -101,6 +107,7 @@ const NAV_GROUPS: Array<{
       { id: 'settings', label: 'Settings', icon: Settings },
       { id: 'users', label: 'Users', icon: Users },
       { id: 'api-explorer', label: 'API explorer', icon: Terminal },
+      { id: 'docs', label: 'Docs', icon: Library },
     ],
   },
 ];
@@ -122,6 +129,7 @@ const VIEW_LABELS: Record<ViewKey, string> = {
   settings: 'Baseline settings',
   users: 'Users',
   'api-explorer': 'API explorer',
+  docs: 'Docs',
 };
 
 export default function App() {
@@ -384,6 +392,17 @@ export default function App() {
             <UsersView userRole={user.role} onNotify={notify} />
           )}
           {activeView === 'api-explorer' && <ApiExplorerView />}
+          {activeView === 'docs' && (
+            <React.Suspense
+              fallback={
+                <div className="panel" style={{ padding: '32px', color: 'var(--text-muted)' }}>
+                  Loading documentation…
+                </div>
+              }
+            >
+              <DocsView onNavigate={navigateTo} onNotify={notify} />
+            </React.Suspense>
+          )}
         </main>
       </div>
 

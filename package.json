@@ -1,0 +1,16 @@
+{
+  "name": "threat-sentinel-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "ui"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=ui",
+    "build": "npm run build --workspace=ui",
+    "preview": "npm run preview --workspace=ui",
+    "clean": "npm run clean --workspace=ui",
+    "lint": "npm run lint --workspace=ui"
+  }
+}
