@@ -1,0 +1,1687 @@
+{
+  "generated_at": "2026-12-29T09:43:49.040480+00:00",
+  "source_commit": "ce362e5",
+  "docs": [
+    {
+      "id": "OVERVIEW-ARCHITECTURE",
+      "title": "System architecture",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [],
+      "screens": [],
+      "verified_at_commit": "ce362e5",
+      "path": "./01-overview/architecture.md"
+    },
+    {
+      "id": "OVERVIEW-AUTH-MODEL",
+      "title": "Authentication and authorization model",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/auth/login",
+        "POST /api/v1/auth/logout",
+        "GET /api/v1/auth/session"
+      ],
+      "screens": [
+        "/auth"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./01-overview/auth-model.md"
+    },
+    {
+      "id": "OVERVIEW-DATA-MODEL",
+      "title": "Data model overview",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [],
+      "screens": [],
+      "verified_at_commit": "ce362e5",
+      "path": "./01-overview/data-model.md"
+    },
+    {
+      "id": "GETTING-STARTED-SETUP",
+      "title": "Setup and deployment",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [],
+      "screens": [],
+      "verified_at_commit": "ce362e5",
+      "path": "./02-getting-started/setup.md"
+    },
+    {
+      "id": "SCREEN-ACTIONS",
+      "title": "Response actions",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/actions",
+        "POST /api/v1/actions",
+        "POST /api/v1/actions/{action_id}/approve",
+        "POST /api/v1/actions/{action_id}/reject",
+        "POST /api/v1/actions/{action_id}/rollback"
+      ],
+      "screens": [
+        "/actions"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/actions.md"
+    },
+    {
+      "id": "SCREEN-ALERTS",
+      "title": "Alerts",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/alerts",
+        "PATCH /api/v1/alerts/{alert_id}",
+        "POST /api/v1/alerts/{alert_id}/feedback"
+      ],
+      "screens": [
+        "/alerts"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/alerts.md"
+    },
+    {
+      "id": "SCREEN-CLIENTS",
+      "title": "Clients",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/clients",
+        "GET /api/v1/clients/{client_id}",
+        "GET /api/v1/clients/{client_id}/summary",
+        "GET /api/v1/clients/{client_id}/events",
+        "GET /api/v1/clients/{client_id}/risk",
+        "GET /api/v1/clients/{client_id}/metrics",
+        "GET /api/v1/clients/{client_id}/alerts",
+        "GET /api/v1/clients/{client_id}/domains",
+        "GET /api/v1/clients/{client_id}/timeline"
+      ],
+      "screens": [
+        "/clients"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/clients.md"
+    },
+    {
+      "id": "SCREEN-DOMAINS",
+      "title": "Domains",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/domains"
+      ],
+      "screens": [
+        "/domains"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/domains.md"
+    },
+    {
+      "id": "SCREEN-DYNAMIC-LISTS",
+      "title": "Dynamic client lists",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/lists/dynamic",
+        "GET /api/v1/lists/dynamic/{list_id}",
+        "POST /api/v1/lists/dynamic",
+        "POST /api/v1/lists/dynamic/{list_id}/conditions",
+        "POST /api/v1/lists/dynamic/{list_id}/conditions/{version}/activate",
+        "POST /api/v1/lists/dynamic/{list_id}/preview",
+        "POST /api/v1/lists/dynamic/{list_id}/evaluate",
+        "GET /api/v1/lists/dynamic/{list_id}/membership",
+        "GET /api/v1/lists/dynamic/{list_id}/membership/history",
+        "POST /api/v1/lists/dynamic/{list_id}/export"
+      ],
+      "screens": [
+        "/dynamic-lists"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/dynamic-lists.md"
+    },
+    {
+      "id": "SCREEN-EVENTS",
+      "title": "Events",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/events",
+        "GET /api/v1/events/export",
+        "GET /api/v1/events/page",
+        "GET /api/v1/events/count"
+      ],
+      "screens": [
+        "/events"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/events.md"
+    },
+    {
+      "id": "SCREEN-INCIDENTS",
+      "title": "Incidents",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/incidents",
+        "POST /api/v1/incidents",
+        "GET /api/v1/incidents/{incident_id}",
+        "PATCH /api/v1/incidents/{incident_id}",
+        "POST /api/v1/incidents/{incident_id}/notes"
+      ],
+      "screens": [
+        "/incidents"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/incidents.md"
+    },
+    {
+      "id": "SCREEN-MANAGED-LISTS",
+      "title": "Managed intelligence lists",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/lists",
+        "GET /api/v1/lists/{list_id}",
+        "POST /api/v1/lists",
+        "POST /api/v1/lists/{list_id}/stage",
+        "POST /api/v1/lists/{list_id}/activate",
+        "POST /api/v1/lists/{list_id}/retire",
+        "GET /api/v1/lists/{list_id}/entries",
+        "GET /api/v1/lists/{list_id}/matches",
+        "GET /api/v1/lists/{list_id}/revisions",
+        "POST /api/v1/lists/{list_id}/propose-actions"
+      ],
+      "screens": [
+        "/managed-lists"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/managed-lists.md"
+    },
+    {
+      "id": "SCREEN-RULES",
+      "title": "Detection rules",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/rule-schemas",
+        "GET /api/v1/rules",
+        "POST /api/v1/rules",
+        "POST /api/v1/rules/simulate",
+        "GET /api/v1/rules/{rule_id}/versions",
+        "GET /api/v1/rules/{rule_id}/versions/{version}",
+        "PATCH /api/v1/rules/{rule_id}/versions/{version}",
+        "DELETE /api/v1/rules/{rule_id}/versions/{version}",
+        "POST /api/v1/rules/{rule_id}/versions/{version}/activate",
+        "POST /api/v1/rules/{rule_id}/versions/{version}/retire"
+      ],
+      "screens": [
+        "/rules"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/rules.md"
+    },
+    {
+      "id": "SCREEN-SCORING",
+      "title": "Scoring revisions",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/scoring/revisions",
+        "POST /api/v1/scoring/revisions",
+        "PATCH /api/v1/scoring/revisions/{revision_id}",
+        "DELETE /api/v1/scoring/revisions/{revision_id}",
+        "POST /api/v1/scoring/revisions/{revision_id}/activate"
+      ],
+      "screens": [
+        "/scoring"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/scoring.md"
+    },
+    {
+      "id": "SCREEN-SETTINGS",
+      "title": "Baseline settings",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/settings",
+        "PATCH /api/v1/settings"
+      ],
+      "screens": [
+        "/settings"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/settings.md"
+    },
+    {
+      "id": "SCREEN-THREAT-INTEL",
+      "title": "Threat intelligence",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/feeds",
+        "GET /api/v1/threat-intel"
+      ],
+      "screens": [
+        "/threat-intel"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/threat-intel.md"
+    },
+    {
+      "id": "SCREEN-USERS",
+      "title": "Users",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/users",
+        "POST /api/v1/users",
+        "PATCH /api/v1/users/{user_id}"
+      ],
+      "screens": [
+        "/users"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/users.md"
+    },
+    {
+      "id": "SCREEN-WHITELIST",
+      "title": "Response whitelist",
+      "audience": [
+        "user"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/whitelist",
+        "POST /api/v1/whitelist",
+        "DELETE /api/v1/whitelist/{entry_id}"
+      ],
+      "screens": [
+        "/whitelist"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./03-user-guide/whitelist.md"
+    },
+    {
+      "id": "FRONTEND-UI-STRUCTURE",
+      "title": "Frontend UI structure",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [],
+      "screens": [],
+      "verified_at_commit": "ce362e5",
+      "path": "./04-frontend/ui-structure.md"
+    },
+    {
+      "id": "ENDPOINT-ACTIONS-CREATE",
+      "title": "POST /api/v1/actions",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/actions"
+      ],
+      "screens": [
+        "/actions"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/actions-create.md"
+    },
+    {
+      "id": "ENDPOINT-ACTIONS-DECISION",
+      "title": "POST /api/v1/actions/{action_id}/approve|reject|rollback",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/actions/{action_id}/approve",
+        "POST /api/v1/actions/{action_id}/reject",
+        "POST /api/v1/actions/{action_id}/rollback"
+      ],
+      "screens": [
+        "/actions"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/actions-decision.md"
+    },
+    {
+      "id": "ENDPOINT-ACTIONS-LIST",
+      "title": "GET /api/v1/actions",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/actions"
+      ],
+      "screens": [
+        "/actions"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/actions-list.md"
+    },
+    {
+      "id": "ENDPOINT-ALERTS-FEEDBACK",
+      "title": "POST /api/v1/alerts/{alert_id}/feedback",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/alerts/{alert_id}/feedback"
+      ],
+      "screens": [
+        "/alerts"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/alerts-feedback.md"
+    },
+    {
+      "id": "ENDPOINT-ALERTS-LIST",
+      "title": "GET /api/v1/alerts",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/alerts"
+      ],
+      "screens": [
+        "/alerts"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/alerts-get.md"
+    },
+    {
+      "id": "ENDPOINT-ALERTS-PATCH",
+      "title": "PATCH /api/v1/alerts/{alert_id}",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "PATCH /api/v1/alerts/{alert_id}"
+      ],
+      "screens": [
+        "/alerts"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/alerts-patch.md"
+    },
+    {
+      "id": "BACKEND-APP-FACTORY",
+      "title": "Backend app factory and routers",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /health/live",
+        "GET /health/ready",
+        "GET /health/partitions",
+        "GET /api/v1/system/health"
+      ],
+      "screens": [],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/app-factory.md"
+    },
+    {
+      "id": "ENDPOINT-CLIENTS-GET",
+      "title": "GET /api/v1/clients/{client_id}",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/clients/{client_id}"
+      ],
+      "screens": [
+        "/clients"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/clients-get.md"
+    },
+    {
+      "id": "ENDPOINT-CLIENTS-LIST",
+      "title": "GET /api/v1/clients",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/clients"
+      ],
+      "screens": [
+        "/clients"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/clients-list.md"
+    },
+    {
+      "id": "ENDPOINT-CLIENTS-SUBRESOURCES",
+      "title": "GET /api/v1/clients/{client_id}/{summary|events|risk|metrics|alerts|domains|timeline}",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/clients/{client_id}/summary",
+        "GET /api/v1/clients/{client_id}/events",
+        "GET /api/v1/clients/{client_id}/risk",
+        "GET /api/v1/clients/{client_id}/metrics",
+        "GET /api/v1/clients/{client_id}/alerts",
+        "GET /api/v1/clients/{client_id}/domains",
+        "GET /api/v1/clients/{client_id}/timeline"
+      ],
+      "screens": [
+        "/clients"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/clients-subresources.md"
+    },
+    {
+      "id": "ENDPOINT-DOMAINS-LIST",
+      "title": "GET /api/v1/domains",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/domains"
+      ],
+      "screens": [
+        "/domains"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/domains-list.md"
+    },
+    {
+      "id": "ENDPOINT-DYNAMIC-LISTS-CREATE",
+      "title": "POST /api/v1/lists/dynamic",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/lists/dynamic"
+      ],
+      "screens": [
+        "/dynamic-lists"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/dynamic-lists-create.md"
+    },
+    {
+      "id": "ENDPOINT-DYNAMIC-LISTS-LIFECYCLE",
+      "title": "Dynamic lists conditions, activate, preview, evaluate, export",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/lists/dynamic/{list_id}/conditions",
+        "POST /api/v1/lists/dynamic/{list_id}/conditions/{version}/activate",
+        "POST /api/v1/lists/dynamic/{list_id}/preview",
+        "POST /api/v1/lists/dynamic/{list_id}/evaluate",
+        "POST /api/v1/lists/dynamic/{list_id}/export",
+        "GET /api/v1/lists/dynamic/{list_id}/membership",
+        "GET /api/v1/lists/dynamic/{list_id}/membership/history"
+      ],
+      "screens": [
+        "/dynamic-lists"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/dynamic-lists-lifecycle.md"
+    },
+    {
+      "id": "ENDPOINT-DYNAMIC-LISTS-LIST",
+      "title": "GET /api/v1/lists/dynamic",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/lists/dynamic",
+        "GET /api/v1/lists/dynamic/{list_id}"
+      ],
+      "screens": [
+        "/dynamic-lists"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/dynamic-lists-list.md"
+    },
+    {
+      "id": "ENDPOINT-EVENTS-COUNT",
+      "title": "GET /api/v1/events/count",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/events/count"
+      ],
+      "screens": [
+        "/events"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/events-count.md"
+    },
+    {
+      "id": "ENDPOINT-EVENTS-EXPORT",
+      "title": "GET /api/v1/events/export",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/events/export"
+      ],
+      "screens": [
+        "/events"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/events-export.md"
+    },
+    {
+      "id": "ENDPOINT-EVENTS-LIST",
+      "title": "GET /api/v1/events",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/events"
+      ],
+      "screens": [
+        "/events"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/events-list.md"
+    },
+    {
+      "id": "ENDPOINT-EVENTS-PAGE",
+      "title": "GET /api/v1/events/page",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/events/page"
+      ],
+      "screens": [
+        "/events"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/events-page.md"
+    },
+    {
+      "id": "ENDPOINT-INCIDENTS-CREATE",
+      "title": "POST /api/v1/incidents",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/incidents"
+      ],
+      "screens": [
+        "/incidents"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/incidents-create.md"
+    },
+    {
+      "id": "ENDPOINT-INCIDENTS-GET",
+      "title": "GET /api/v1/incidents/{incident_id}",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/incidents/{incident_id}"
+      ],
+      "screens": [
+        "/incidents"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/incidents-get.md"
+    },
+    {
+      "id": "ENDPOINT-INCIDENTS-LIST",
+      "title": "GET /api/v1/incidents",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/incidents"
+      ],
+      "screens": [
+        "/incidents"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/incidents-list.md"
+    },
+    {
+      "id": "ENDPOINT-INCIDENTS-NOTES",
+      "title": "POST /api/v1/incidents/{incident_id}/notes",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/incidents/{incident_id}/notes"
+      ],
+      "screens": [
+        "/incidents"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/incidents-notes.md"
+    },
+    {
+      "id": "ENDPOINT-INCIDENTS-PATCH",
+      "title": "PATCH /api/v1/incidents/{incident_id}",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "PATCH /api/v1/incidents/{incident_id}"
+      ],
+      "screens": [
+        "/incidents"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/incidents-patch.md"
+    },
+    {
+      "id": "ENDPOINT-MANAGED-LISTS-CREATE",
+      "title": "POST /api/v1/lists",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/lists"
+      ],
+      "screens": [
+        "/managed-lists"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/managed-lists-create.md"
+    },
+    {
+      "id": "ENDPOINT-MANAGED-LISTS-LIFECYCLE",
+      "title": "Managed lists stage/activate/retire/entries/matches/revisions/propose-actions",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/lists/{list_id}/stage",
+        "POST /api/v1/lists/{list_id}/activate",
+        "POST /api/v1/lists/{list_id}/retire",
+        "GET /api/v1/lists/{list_id}/entries",
+        "GET /api/v1/lists/{list_id}/matches",
+        "GET /api/v1/lists/{list_id}/revisions",
+        "POST /api/v1/managed-lists/{list_revision_id}/propose-actions"
+      ],
+      "screens": [
+        "/managed-lists"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/managed-lists-lifecycle.md"
+    },
+    {
+      "id": "ENDPOINT-MANAGED-LISTS-LIST",
+      "title": "GET /api/v1/lists",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/lists",
+        "GET /api/v1/lists/{list_id}"
+      ],
+      "screens": [
+        "/managed-lists"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/managed-lists-list.md"
+    },
+    {
+      "id": "ENDPOINT-RULES-CREATE",
+      "title": "POST /api/v1/rules",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/rules"
+      ],
+      "screens": [
+        "/rules"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/rules-create.md"
+    },
+    {
+      "id": "ENDPOINT-RULES-LIFECYCLE",
+      "title": "PATCH/DELETE/POST activate/retire /api/v1/rules/{rule_id}/versions/{version}",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "PATCH /api/v1/rules/{rule_id}/versions/{version}",
+        "DELETE /api/v1/rules/{rule_id}/versions/{version}",
+        "POST /api/v1/rules/{rule_id}/versions/{version}/activate",
+        "POST /api/v1/rules/{rule_id}/versions/{version}/retire"
+      ],
+      "screens": [
+        "/rules"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/rules-lifecycle.md"
+    },
+    {
+      "id": "ENDPOINT-RULES-LIST",
+      "title": "GET /api/v1/rules",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/rules"
+      ],
+      "screens": [
+        "/rules"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/rules-list.md"
+    },
+    {
+      "id": "ENDPOINT-RULES-SCHEMAS",
+      "title": "GET /api/v1/rule-schemas",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/rule-schemas"
+      ],
+      "screens": [
+        "/rules"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/rules-schemas.md"
+    },
+    {
+      "id": "ENDPOINT-RULES-SIMULATE",
+      "title": "POST /api/v1/rules/simulate",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/rules/simulate"
+      ],
+      "screens": [
+        "/rules"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/rules-simulate.md"
+    },
+    {
+      "id": "ENDPOINT-RULES-VERSIONS",
+      "title": "GET /api/v1/rules/{rule_id}/versions + GET /api/v1/rules/{rule_id}/versions/{version}",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/rules/{rule_id}/versions",
+        "GET /api/v1/rules/{rule_id}/versions/{version}"
+      ],
+      "screens": [
+        "/rules"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/rules-versions.md"
+    },
+    {
+      "id": "ENDPOINT-SCORING-CREATE",
+      "title": "POST /api/v1/scoring/revisions",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/scoring/revisions"
+      ],
+      "screens": [
+        "/scoring"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/scoring-create.md"
+    },
+    {
+      "id": "ENDPOINT-SCORING-LIFECYCLE",
+      "title": "PATCH/DELETE/POST activate /api/v1/scoring/revisions/{revision_id}",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "PATCH /api/v1/scoring/revisions/{revision_id}",
+        "DELETE /api/v1/scoring/revisions/{revision_id}",
+        "POST /api/v1/scoring/revisions/{revision_id}/activate"
+      ],
+      "screens": [
+        "/scoring"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/scoring-lifecycle.md"
+    },
+    {
+      "id": "ENDPOINT-SCORING-LIST",
+      "title": "GET /api/v1/scoring/revisions",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/scoring/revisions"
+      ],
+      "screens": [
+        "/scoring"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/scoring-list.md"
+    },
+    {
+      "id": "ENDPOINT-SETTINGS-GET",
+      "title": "GET /api/v1/settings",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/settings"
+      ],
+      "screens": [
+        "/settings"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/settings-get.md"
+    },
+    {
+      "id": "ENDPOINT-SETTINGS-PATCH",
+      "title": "PATCH /api/v1/settings",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "PATCH /api/v1/settings"
+      ],
+      "screens": [
+        "/settings"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/settings-patch.md"
+    },
+    {
+      "id": "ENDPOINT-THREATINTEL-FEEDS",
+      "title": "GET /api/v1/feeds",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/feeds"
+      ],
+      "screens": [
+        "/threat-intel"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/threatintel-feeds.md"
+    },
+    {
+      "id": "ENDPOINT-THREATINTEL-INDICATORS",
+      "title": "GET /api/v1/threat-intel",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/threat-intel"
+      ],
+      "screens": [
+        "/threat-intel"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/threatintel-indicators.md"
+    },
+    {
+      "id": "ENDPOINT-USERS-CREATE",
+      "title": "POST /api/v1/users",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/users"
+      ],
+      "screens": [
+        "/users"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/users-create.md"
+    },
+    {
+      "id": "ENDPOINT-USERS-LIST",
+      "title": "GET /api/v1/users",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/users"
+      ],
+      "screens": [
+        "/users"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/users-list.md"
+    },
+    {
+      "id": "ENDPOINT-USERS-PATCH",
+      "title": "PATCH /api/v1/users/{user_id}",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "PATCH /api/v1/users/{user_id}"
+      ],
+      "screens": [
+        "/users"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/users-patch.md"
+    },
+    {
+      "id": "ENDPOINT-WHITELIST-CREATE",
+      "title": "POST /api/v1/whitelist",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "POST /api/v1/whitelist"
+      ],
+      "screens": [
+        "/whitelist"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/whitelist-create.md"
+    },
+    {
+      "id": "ENDPOINT-WHITELIST-LIST",
+      "title": "GET /api/v1/whitelist",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/whitelist"
+      ],
+      "screens": [
+        "/whitelist"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/whitelist-list.md"
+    },
+    {
+      "id": "ENDPOINT-WHITELIST-DELETE",
+      "title": "DELETE /api/v1/whitelist/{entry_id}",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "DELETE /api/v1/whitelist/{entry_id}"
+      ],
+      "screens": [
+        "/whitelist"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./05-backend/whitelist-revoke.md"
+    },
+    {
+      "id": "FEAT-ALERT-TRIAGE",
+      "title": "Alert triage",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/alerts",
+        "PATCH /api/v1/alerts/{alert_id}",
+        "POST /api/v1/alerts/{alert_id}/feedback"
+      ],
+      "screens": [
+        "/alerts"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/alert-triage.md"
+    },
+    {
+      "id": "FEAT-CLIENT-INVESTIGATION",
+      "title": "Client investigation",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/clients",
+        "GET /api/v1/clients/{client_id}",
+        "GET /api/v1/clients/{client_id}/summary",
+        "GET /api/v1/clients/{client_id}/events",
+        "GET /api/v1/clients/{client_id}/risk",
+        "GET /api/v1/clients/{client_id}/metrics",
+        "GET /api/v1/clients/{client_id}/alerts",
+        "GET /api/v1/clients/{client_id}/domains",
+        "GET /api/v1/clients/{client_id}/timeline"
+      ],
+      "screens": [
+        "/clients"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/client-investigation.md"
+    },
+    {
+      "id": "FEAT-DOMAIN-SEARCH",
+      "title": "Domain search",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/domains"
+      ],
+      "screens": [
+        "/domains"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/domain-search.md"
+    },
+    {
+      "id": "FEAT-DYNAMIC-LISTS",
+      "title": "Dynamic client lists",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/lists/dynamic",
+        "GET /api/v1/lists/dynamic/{list_id}",
+        "POST /api/v1/lists/dynamic",
+        "POST /api/v1/lists/dynamic/{list_id}/conditions",
+        "POST /api/v1/lists/dynamic/{list_id}/conditions/{version}/activate",
+        "POST /api/v1/lists/dynamic/{list_id}/preview",
+        "POST /api/v1/lists/dynamic/{list_id}/evaluate",
+        "GET /api/v1/lists/dynamic/{list_id}/membership",
+        "GET /api/v1/lists/dynamic/{list_id}/membership/history",
+        "POST /api/v1/lists/dynamic/{list_id}/export"
+      ],
+      "screens": [
+        "/dynamic-lists"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/dynamic-lists.md"
+    },
+    {
+      "id": "FEAT-EVENT-SEARCH",
+      "title": "Event search",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/events",
+        "GET /api/v1/events/export",
+        "GET /api/v1/events/page",
+        "GET /api/v1/events/count"
+      ],
+      "screens": [
+        "/events"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/event-search.md"
+    },
+    {
+      "id": "FEAT-INCIDENT-MANAGEMENT",
+      "title": "Incident case management",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/incidents",
+        "POST /api/v1/incidents",
+        "GET /api/v1/incidents/{incident_id}",
+        "PATCH /api/v1/incidents/{incident_id}",
+        "POST /api/v1/incidents/{incident_id}/notes"
+      ],
+      "screens": [
+        "/incidents"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/incident-management.md"
+    },
+    {
+      "id": "FEAT-MANAGED-LISTS",
+      "title": "Managed intelligence lists",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/lists",
+        "GET /api/v1/lists/{list_id}",
+        "POST /api/v1/lists",
+        "POST /api/v1/lists/{list_id}/stage",
+        "POST /api/v1/lists/{list_id}/activate",
+        "POST /api/v1/lists/{list_id}/retire",
+        "GET /api/v1/lists/{list_id}/entries",
+        "GET /api/v1/lists/{list_id}/matches",
+        "GET /api/v1/lists/{list_id}/revisions",
+        "POST /api/v1/managed-lists/{list_revision_id}/propose-actions"
+      ],
+      "screens": [
+        "/managed-lists"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/managed-lists.md"
+    },
+    {
+      "id": "FEAT-RESPONSE-ACTIONS",
+      "title": "Response actions",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/actions",
+        "POST /api/v1/actions",
+        "POST /api/v1/actions/{action_id}/approve",
+        "POST /api/v1/actions/{action_id}/reject",
+        "POST /api/v1/actions/{action_id}/rollback"
+      ],
+      "screens": [
+        "/actions"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/response-actions.md"
+    },
+    {
+      "id": "FEAT-RESPONSE-WHITELIST",
+      "title": "Response whitelist",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/whitelist",
+        "POST /api/v1/whitelist",
+        "DELETE /api/v1/whitelist/{entry_id}"
+      ],
+      "screens": [
+        "/whitelist"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/response-whitelist.md"
+    },
+    {
+      "id": "FEAT-RULE-LIFECYCLE",
+      "title": "Rule lifecycle & simulation",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/rule-schemas",
+        "GET /api/v1/rules",
+        "POST /api/v1/rules",
+        "POST /api/v1/rules/simulate",
+        "GET /api/v1/rules/{rule_id}/versions",
+        "GET /api/v1/rules/{rule_id}/versions/{version}",
+        "PATCH /api/v1/rules/{rule_id}/versions/{version}",
+        "DELETE /api/v1/rules/{rule_id}/versions/{version}",
+        "POST /api/v1/rules/{rule_id}/versions/{version}/activate",
+        "POST /api/v1/rules/{rule_id}/versions/{version}/retire"
+      ],
+      "screens": [
+        "/rules"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/rule-lifecycle.md"
+    },
+    {
+      "id": "FEAT-SCORING-MANAGEMENT",
+      "title": "Scoring revision management",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/scoring/revisions",
+        "POST /api/v1/scoring/revisions",
+        "PATCH /api/v1/scoring/revisions/{revision_id}",
+        "DELETE /api/v1/scoring/revisions/{revision_id}",
+        "POST /api/v1/scoring/revisions/{revision_id}/activate"
+      ],
+      "screens": [
+        "/scoring"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/scoring-management.md"
+    },
+    {
+      "id": "FEAT-SETTINGS-MANAGEMENT",
+      "title": "Settings management",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/settings",
+        "PATCH /api/v1/settings"
+      ],
+      "screens": [
+        "/settings"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/settings-management.md"
+    },
+    {
+      "id": "FEAT-THREAT-INTEL",
+      "title": "Threat intelligence feeds and indicators",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/feeds",
+        "GET /api/v1/threat-intel"
+      ],
+      "screens": [
+        "/threat-intel"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/threat-intel.md"
+    },
+    {
+      "id": "FEAT-USER-MANAGEMENT",
+      "title": "User management",
+      "audience": [
+        "user",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /api/v1/users",
+        "POST /api/v1/users",
+        "PATCH /api/v1/users/{user_id}"
+      ],
+      "screens": [
+        "/users"
+      ],
+      "verified_at_commit": "ce362e5",
+      "path": "./06-features/user-management.md"
+    },
+    {
+      "id": "OPERATIONS-CONFIG",
+      "title": "Configuration and environment reference",
+      "audience": [
+        "operator",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [],
+      "screens": [],
+      "verified_at_commit": "ce362e5",
+      "path": "./07-operations/config-reference.md"
+    },
+    {
+      "id": "OPERATIONS-HEALTH",
+      "title": "Health checks and observability",
+      "audience": [
+        "operator",
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [
+        "GET /health/live",
+        "GET /health/ready",
+        "GET /health/partitions",
+        "GET /api/v1/system/health"
+      ],
+      "screens": [],
+      "verified_at_commit": "ce362e5",
+      "path": "./07-operations/health-checks.md"
+    },
+    {
+      "id": "OPERATIONS-SCHEDULER",
+      "title": "Background jobs and scheduler",
+      "audience": [
+        "developer"
+      ],
+      "sources": [],
+      "endpoints": [],
+      "screens": [],
+      "verified_at_commit": "ce362e5",
+      "path": "./07-operations/scheduler.md"
+    }
+  ],
+  "reverse_index": {
+    "OVERVIEW-ARCHITECTURE": [
+      "./01-overview/architecture.md"
+    ],
+    "OVERVIEW-AUTH-MODEL": [
+      "./01-overview/auth-model.md"
+    ],
+    "OVERVIEW-DATA-MODEL": [
+      "./01-overview/data-model.md"
+    ],
+    "GETTING-STARTED-SETUP": [
+      "./02-getting-started/setup.md"
+    ],
+    "SCREEN-ACTIONS": [
+      "./03-user-guide/actions.md"
+    ],
+    "SCREEN-ALERTS": [
+      "./03-user-guide/alerts.md"
+    ],
+    "SCREEN-CLIENTS": [
+      "./03-user-guide/clients.md"
+    ],
+    "SCREEN-DOMAINS": [
+      "./03-user-guide/domains.md"
+    ],
+    "SCREEN-DYNAMIC-LISTS": [
+      "./03-user-guide/dynamic-lists.md"
+    ],
+    "SCREEN-EVENTS": [
+      "./03-user-guide/events.md"
+    ],
+    "SCREEN-INCIDENTS": [
+      "./03-user-guide/incidents.md"
+    ],
+    "SCREEN-MANAGED-LISTS": [
+      "./03-user-guide/managed-lists.md"
+    ],
+    "SCREEN-RULES": [
+      "./03-user-guide/rules.md"
+    ],
+    "SCREEN-SCORING": [
+      "./03-user-guide/scoring.md"
+    ],
+    "SCREEN-SETTINGS": [
+      "./03-user-guide/settings.md"
+    ],
+    "SCREEN-THREAT-INTEL": [
+      "./03-user-guide/threat-intel.md"
+    ],
+    "SCREEN-USERS": [
+      "./03-user-guide/users.md"
+    ],
+    "SCREEN-WHITELIST": [
+      "./03-user-guide/whitelist.md"
+    ],
+    "FRONTEND-UI-STRUCTURE": [
+      "./04-frontend/ui-structure.md"
+    ],
+    "ENDPOINT-ACTIONS-CREATE": [
+      "./05-backend/actions-create.md"
+    ],
+    "ENDPOINT-ACTIONS-DECISION": [
+      "./05-backend/actions-decision.md"
+    ],
+    "ENDPOINT-ACTIONS-LIST": [
+      "./05-backend/actions-list.md"
+    ],
+    "ENDPOINT-ALERTS-FEEDBACK": [
+      "./05-backend/alerts-feedback.md"
+    ],
+    "ENDPOINT-ALERTS-LIST": [
+      "./05-backend/alerts-get.md"
+    ],
+    "ENDPOINT-ALERTS-PATCH": [
+      "./05-backend/alerts-patch.md"
+    ],
+    "BACKEND-APP-FACTORY": [
+      "./05-backend/app-factory.md"
+    ],
+    "ENDPOINT-CLIENTS-GET": [
+      "./05-backend/clients-get.md"
+    ],
+    "ENDPOINT-CLIENTS-LIST": [
+      "./05-backend/clients-list.md"
+    ],
+    "ENDPOINT-CLIENTS-SUBRESOURCES": [
+      "./05-backend/clients-subresources.md"
+    ],
+    "ENDPOINT-DOMAINS-LIST": [
+      "./05-backend/domains-list.md"
+    ],
+    "ENDPOINT-DYNAMIC-LISTS-CREATE": [
+      "./05-backend/dynamic-lists-create.md"
+    ],
+    "ENDPOINT-DYNAMIC-LISTS-LIFECYCLE": [
+      "./05-backend/dynamic-lists-lifecycle.md"
+    ],
+    "ENDPOINT-DYNAMIC-LISTS-LIST": [
+      "./05-backend/dynamic-lists-list.md"
+    ],
+    "ENDPOINT-EVENTS-COUNT": [
+      "./05-backend/events-count.md"
+    ],
+    "ENDPOINT-EVENTS-EXPORT": [
+      "./05-backend/events-export.md"
+    ],
+    "ENDPOINT-EVENTS-LIST": [
+      "./05-backend/events-list.md"
+    ],
+    "ENDPOINT-EVENTS-PAGE": [
+      "./05-backend/events-page.md"
+    ],
+    "ENDPOINT-INCIDENTS-CREATE": [
+      "./05-backend/incidents-create.md"
+    ],
+    "ENDPOINT-INCIDENTS-GET": [
+      "./05-backend/incidents-get.md"
+    ],
+    "ENDPOINT-INCIDENTS-LIST": [
+      "./05-backend/incidents-list.md"
+    ],
+    "ENDPOINT-INCIDENTS-NOTES": [
+      "./05-backend/incidents-notes.md"
+    ],
+    "ENDPOINT-INCIDENTS-PATCH": [
+      "./05-backend/incidents-patch.md"
+    ],
+    "ENDPOINT-MANAGED-LISTS-CREATE": [
+      "./05-backend/managed-lists-create.md"
+    ],
+    "ENDPOINT-MANAGED-LISTS-LIFECYCLE": [
+      "./05-backend/managed-lists-lifecycle.md"
+    ],
+    "ENDPOINT-MANAGED-LISTS-LIST": [
+      "./05-backend/managed-lists-list.md"
+    ],
+    "ENDPOINT-RULES-CREATE": [
+      "./05-backend/rules-create.md"
+    ],
+    "ENDPOINT-RULES-LIFECYCLE": [
+      "./05-backend/rules-lifecycle.md"
+    ],
+    "ENDPOINT-RULES-LIST": [
+      "./05-backend/rules-list.md"
+    ],
+    "ENDPOINT-RULES-SCHEMAS": [
+      "./05-backend/rules-schemas.md"
+    ],
+    "ENDPOINT-RULES-SIMULATE": [
+      "./05-backend/rules-simulate.md"
+    ],
+    "ENDPOINT-RULES-VERSIONS": [
+      "./05-backend/rules-versions.md"
+    ],
+    "ENDPOINT-SCORING-CREATE": [
+      "./05-backend/scoring-create.md"
+    ],
+    "ENDPOINT-SCORING-LIFECYCLE": [
+      "./05-backend/scoring-lifecycle.md"
+    ],
+    "ENDPOINT-SCORING-LIST": [
+      "./05-backend/scoring-list.md"
+    ],
+    "ENDPOINT-SETTINGS-GET": [
+      "./05-backend/settings-get.md"
+    ],
+    "ENDPOINT-SETTINGS-PATCH": [
+      "./05-backend/settings-patch.md"
+    ],
+    "ENDPOINT-THREATINTEL-FEEDS": [
+      "./05-backend/threatintel-feeds.md"
+    ],
+    "ENDPOINT-THREATINTEL-INDICATORS": [
+      "./05-backend/threatintel-indicators.md"
+    ],
+    "ENDPOINT-USERS-CREATE": [
+      "./05-backend/users-create.md"
+    ],
+    "ENDPOINT-USERS-LIST": [
+      "./05-backend/users-list.md"
+    ],
+    "ENDPOINT-USERS-PATCH": [
+      "./05-backend/users-patch.md"
+    ],
+    "ENDPOINT-WHITELIST-CREATE": [
+      "./05-backend/whitelist-create.md"
+    ],
+    "ENDPOINT-WHITELIST-LIST": [
+      "./05-backend/whitelist-list.md"
+    ],
+    "ENDPOINT-WHITELIST-DELETE": [
+      "./05-backend/whitelist-revoke.md"
+    ],
+    "FEAT-ALERT-TRIAGE": [
+      "./06-features/alert-triage.md"
+    ],
+    "FEAT-CLIENT-INVESTIGATION": [
+      "./06-features/client-investigation.md"
+    ],
+    "FEAT-DOMAIN-SEARCH": [
+      "./06-features/domain-search.md"
+    ],
+    "FEAT-DYNAMIC-LISTS": [
+      "./06-features/dynamic-lists.md"
+    ],
+    "FEAT-EVENT-SEARCH": [
+      "./06-features/event-search.md"
+    ],
+    "FEAT-INCIDENT-MANAGEMENT": [
+      "./06-features/incident-management.md"
+    ],
+    "FEAT-MANAGED-LISTS": [
+      "./06-features/managed-lists.md"
+    ],
+    "FEAT-RESPONSE-ACTIONS": [
+      "./06-features/response-actions.md"
+    ],
+    "FEAT-RESPONSE-WHITELIST": [
+      "./06-features/response-whitelist.md"
+    ],
+    "FEAT-RULE-LIFECYCLE": [
+      "./06-features/rule-lifecycle.md"
+    ],
+    "FEAT-SCORING-MANAGEMENT": [
+      "./06-features/scoring-management.md"
+    ],
+    "FEAT-SETTINGS-MANAGEMENT": [
+      "./06-features/settings-management.md"
+    ],
+    "FEAT-THREAT-INTEL": [
+      "./06-features/threat-intel.md"
+    ],
+    "FEAT-USER-MANAGEMENT": [
+      "./06-features/user-management.md"
+    ],
+    "OPERATIONS-CONFIG": [
+      "./07-operations/config-reference.md"
+    ],
+    "OPERATIONS-HEALTH": [
+      "./07-operations/health-checks.md"
+    ],
+    "OPERATIONS-SCHEDULER": [
+      "./07-operations/scheduler.md"
+    ]
+  }
+}

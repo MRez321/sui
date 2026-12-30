@@ -1,0 +1,1516 @@
+{
+  "generated_at": "2026-12-29T09:37:35.292197+00:00",
+  "source_commit": "ce362e5",
+  "repo": "threat-sentinel",
+  "domains": [
+    "auth",
+    "system",
+    "events",
+    "clients",
+    "alerts",
+    "incidents",
+    "domains",
+    "threat-intel",
+    "lists",
+    "dynamic-lists",
+    "rules",
+    "scoring",
+    "settings",
+    "users",
+    "whitelist",
+    "actions"
+  ],
+  "screens": [
+    {
+      "id": "SCREEN-OVERVIEW",
+      "path": "/overview",
+      "label": "Overview",
+      "group": "Investigation",
+      "component": "ui/src/components/OverviewView.tsx",
+      "required_role": "any authenticated",
+      "status": "pending"
+    },
+    {
+      "id": "SCREEN-EVENTS",
+      "path": "/events",
+      "label": "DNS events",
+      "group": "Investigation",
+      "component": "ui/src/components/EventsView.tsx",
+      "required_role": "any authenticated",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-CLIENTS",
+      "path": "/clients",
+      "label": "Clients",
+      "group": "Investigation",
+      "component": "ui/src/components/ClientsView.tsx",
+      "required_role": "any authenticated",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-ALERTS",
+      "path": "/alerts",
+      "label": "Alerts",
+      "group": "Investigation",
+      "component": "ui/src/components/AlertsView.tsx",
+      "required_role": "any authenticated",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-INCIDENTS",
+      "path": "/incidents",
+      "label": "Incidents",
+      "group": "Investigation",
+      "component": "ui/src/components/IncidentsView.tsx",
+      "required_role": "any authenticated",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-DOMAINS",
+      "path": "/domains",
+      "label": "Domains",
+      "group": "Intelligence",
+      "component": "ui/src/components/DomainsThreatIntelView.tsx (DomainsView)",
+      "required_role": "any authenticated",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-THREAT-INTEL",
+      "path": "/threat-intel",
+      "label": "Threat intelligence",
+      "group": "Intelligence",
+      "component": "ui/src/components/DomainsThreatIntelView.tsx (ThreatIntelView)",
+      "required_role": "any authenticated",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-MANAGED-LISTS",
+      "path": "/managed-lists",
+      "label": "Managed lists",
+      "group": "Intelligence",
+      "component": "ui/src/components/ManagedListsView.tsx",
+      "required_role": "any authenticated (admin to mutate)",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-DYNAMIC-LISTS",
+      "path": "/dynamic-lists",
+      "label": "Dynamic lists",
+      "group": "Intelligence",
+      "component": "ui/src/components/DynamicListsView.tsx",
+      "required_role": "any authenticated (admin to mutate)",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-RULES",
+      "path": "/rules",
+      "label": "Detection rules",
+      "group": "Policy & response",
+      "component": "ui/src/components/RulesView.tsx",
+      "required_role": "any authenticated (admin to mutate)",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-SCORING",
+      "path": "/scoring",
+      "label": "Scoring configuration",
+      "group": "Policy & response",
+      "component": "ui/src/components/ScoringView.tsx",
+      "required_role": "any authenticated (admin to mutate)",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-ACTIONS",
+      "path": "/actions",
+      "label": "Response actions",
+      "group": "Policy & response",
+      "component": "ui/src/components/WhitelistActionsView.tsx (ActionsView)",
+      "required_role": "any authenticated (admin to mutate)",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-WHITELIST",
+      "path": "/whitelist",
+      "label": "Whitelist",
+      "group": "Policy & response",
+      "component": "ui/src/components/WhitelistActionsView.tsx (WhitelistView)",
+      "required_role": "any authenticated (admin to mutate)",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-SETTINGS",
+      "path": "/settings",
+      "label": "Baseline settings",
+      "group": "Administration",
+      "component": "ui/src/components/AdminSettingsView.tsx (SettingsView)",
+      "required_role": "any authenticated (admin to mutate)",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-USERS",
+      "path": "/users",
+      "label": "Users",
+      "group": "Administration",
+      "component": "ui/src/components/AdminSettingsView.tsx (UsersView)",
+      "required_role": "admin",
+      "status": "complete"
+    },
+    {
+      "id": "SCREEN-API-EXPLORER",
+      "path": "/api-explorer",
+      "label": "API explorer",
+      "group": "Administration",
+      "component": "ui/src/components/ApiExplorerView.tsx",
+      "required_role": "any authenticated",
+      "status": "pending"
+    },
+    {
+      "id": "SCREEN-AUTH",
+      "path": "/auth",
+      "label": "Sign in",
+      "group": null,
+      "component": "ui/src/components/AuthView.tsx",
+      "required_role": "none",
+      "status": "pending"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "EP-AUTH-LOGIN",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "handler": "app/api/auth.py:login",
+      "auth": "none",
+      "csrf": "X-Login-CSRF",
+      "status": "pending"
+    },
+    {
+      "id": "EP-AUTH-LOGOUT",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "handler": "app/api/auth.py:logout",
+      "auth": "any",
+      "csrf": "X-CSRF-Token",
+      "status": "pending"
+    },
+    {
+      "id": "EP-AUTH-SESSION",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "handler": "app/api/auth.py:session",
+      "auth": "any",
+      "csrf": "none",
+      "status": "pending"
+    },
+    {
+      "id": "EP-SYSTEM-HEALTH",
+      "method": "GET",
+      "path": "/api/v1/system/health",
+      "handler": "app/api/main.py:system_health",
+      "auth": "any",
+      "csrf": "none",
+      "status": "pending"
+    },
+    {
+      "id": "EP-EVENTS-LIST",
+      "method": "GET",
+      "path": "/api/v1/events",
+      "handler": "app/api/events.py:list_events",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-EVENTS-COUNT",
+      "method": "GET",
+      "path": "/api/v1/events/count",
+      "handler": "app/api/events.py:count_events",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-EVENTS-PAGE",
+      "method": "GET",
+      "path": "/api/v1/events/page",
+      "handler": "app/api/event_search.py:page_events",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-EVENTS-EXPORT",
+      "method": "GET",
+      "path": "/api/v1/events/export",
+      "handler": "app/api/events.py:export_events",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-CLIENTS-LIST",
+      "method": "GET",
+      "path": "/api/v1/clients",
+      "handler": "app/api/clients.py:list_clients",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-CLIENTS-GET",
+      "method": "GET",
+      "path": "/api/v1/clients/{client_id}",
+      "handler": "app/api/clients.py:get_client",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-CLIENTS-SUMMARY",
+      "method": "GET",
+      "path": "/api/v1/clients/{client_id}/summary",
+      "handler": "app/api/clients.py:client_summary",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-CLIENTS-EVENTS",
+      "method": "GET",
+      "path": "/api/v1/clients/{client_id}/events",
+      "handler": "app/api/clients.py:client_events",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-CLIENTS-RISK",
+      "method": "GET",
+      "path": "/api/v1/clients/{client_id}/risk",
+      "handler": "app/api/clients.py:client_risk",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-CLIENTS-METRICS",
+      "method": "GET",
+      "path": "/api/v1/clients/{client_id}/metrics",
+      "handler": "app/api/clients.py:client_metrics",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-CLIENTS-ALERTS",
+      "method": "GET",
+      "path": "/api/v1/clients/{client_id}/alerts",
+      "handler": "app/api/clients.py:client_alerts",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-CLIENTS-DOMAINS",
+      "method": "GET",
+      "path": "/api/v1/clients/{client_id}/domains",
+      "handler": "app/api/clients.py:client_domains",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-CLIENTS-TIMELINE",
+      "method": "GET",
+      "path": "/api/v1/clients/{client_id}/timeline",
+      "handler": "app/api/clients.py:client_timeline",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-ALERTS-LIST",
+      "method": "GET",
+      "path": "/api/v1/alerts",
+      "handler": "app/api/alerts.py:list_alerts",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-ALERTS-PATCH",
+      "method": "PATCH",
+      "path": "/api/v1/alerts/{alert_id}",
+      "handler": "app/api/alerts.py:patch_alert",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-ALERTS-FEEDBACK",
+      "method": "POST",
+      "path": "/api/v1/alerts/{alert_id}/feedback",
+      "handler": "app/api/alerts.py:create_feedback",
+      "auth": "any",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-INCIDENTS-LIST",
+      "method": "GET",
+      "path": "/api/v1/incidents",
+      "handler": "app/api/incidents.py:list_incidents",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-INCIDENTS-CREATE",
+      "method": "POST",
+      "path": "/api/v1/incidents",
+      "handler": "app/api/incidents.py:create_incident",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-INCIDENTS-GET",
+      "method": "GET",
+      "path": "/api/v1/incidents/{incident_id}",
+      "handler": "app/api/incidents.py:get_incident",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-INCIDENTS-PATCH",
+      "method": "PATCH",
+      "path": "/api/v1/incidents/{incident_id}",
+      "handler": "app/api/incidents.py:patch_incident",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-INCIDENTS-NOTES",
+      "method": "POST",
+      "path": "/api/v1/incidents/{incident_id}/notes",
+      "handler": "app/api/incidents.py:create_incident_note",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DOMAINS-SEARCH",
+      "method": "GET",
+      "path": "/api/v1/domains",
+      "handler": "app/api/domains.py:search_domains",
+      "auth": "any",
+      "csrf": "none",
+      "status": "pending"
+    },
+    {
+      "id": "EP-THREATINTEL-FEEDS",
+      "method": "GET",
+      "path": "/api/v1/feeds",
+      "handler": "app/api/threat_intel.py:list_feeds",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-THREATINTEL-SEARCH",
+      "method": "GET",
+      "path": "/api/v1/threat-intel",
+      "handler": "app/api/threat_intel.py:search_threat_intel",
+      "auth": "any",
+      "csrf": "none",
+      "status": "pending"
+    },
+    {
+      "id": "EP-LISTS-LIST",
+      "method": "GET",
+      "path": "/api/v1/lists",
+      "handler": "app/api/lists.py:list_lists",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-LISTS-CREATE",
+      "method": "POST",
+      "path": "/api/v1/lists",
+      "handler": "app/api/lists.py:create_list",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-LISTS-GET",
+      "method": "GET",
+      "path": "/api/v1/lists/{list_id}",
+      "handler": "app/api/lists.py:get_list",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-LISTS-STAGE",
+      "method": "POST",
+      "path": "/api/v1/lists/{list_id}/stage",
+      "handler": "app/api/lists.py:stage_list",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-LISTS-ACTIVATE",
+      "method": "POST",
+      "path": "/api/v1/lists/{list_id}/activate",
+      "handler": "app/api/lists.py:activate_list",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-LISTS-RETIRE",
+      "method": "POST",
+      "path": "/api/v1/lists/{list_id}/retire",
+      "handler": "app/api/lists.py:retire_list",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-LISTS-DELETE-VERSION",
+      "method": "DELETE",
+      "path": "/api/v1/lists/{list_id}/versions/{version}",
+      "handler": "app/api/lists.py:delete_list_version",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "pending"
+    },
+    {
+      "id": "EP-LISTS-ENTRIES",
+      "method": "GET",
+      "path": "/api/v1/lists/{list_id}/entries",
+      "handler": "app/api/lists.py:list_entries",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-LISTS-MATCHES",
+      "method": "GET",
+      "path": "/api/v1/lists/{list_id}/matches",
+      "handler": "app/api/lists.py:list_matches",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-LISTS-REVISIONS",
+      "method": "GET",
+      "path": "/api/v1/lists/{list_id}/revisions",
+      "handler": "app/api/lists.py:list_revisions",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-MANAGED-LIST-PROPOSE-ACTIONS",
+      "method": "POST",
+      "path": "/api/v1/managed-lists/{list_revision_id}/propose-actions",
+      "handler": "app/api/managed_list_actions.py:propose_actions",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-LIST",
+      "method": "GET",
+      "path": "/api/v1/lists/dynamic",
+      "handler": "app/api/lists.py:list_dynamic_lists",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-CREATE",
+      "method": "POST",
+      "path": "/api/v1/lists/dynamic",
+      "handler": "app/api/lists.py:create_dynamic_list",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-GET",
+      "method": "GET",
+      "path": "/api/v1/lists/dynamic/{list_id}",
+      "handler": "app/api/lists.py:get_dynamic_list",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-STAGE-CONDITIONS",
+      "method": "POST",
+      "path": "/api/v1/lists/dynamic/{list_id}/conditions",
+      "handler": "app/api/lists.py:stage_dynamic_conditions",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-GET-CONDITION",
+      "method": "GET",
+      "path": "/api/v1/lists/dynamic/{list_id}/conditions/{version}",
+      "handler": "app/api/lists.py:get_dynamic_condition",
+      "auth": "any",
+      "csrf": "none",
+      "status": "pending"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-ACTIVATE-CONDITION",
+      "method": "POST",
+      "path": "/api/v1/lists/dynamic/{list_id}/conditions/{version}/activate",
+      "handler": "app/api/lists.py:activate_dynamic_condition",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-RETIRE-CONDITION",
+      "method": "POST",
+      "path": "/api/v1/lists/dynamic/{list_id}/conditions/{version}/retire",
+      "handler": "app/api/lists.py:retire_dynamic_condition",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "pending"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-ARCHIVE-CONDITION",
+      "method": "POST",
+      "path": "/api/v1/lists/dynamic/{list_id}/conditions/{version}/archive",
+      "handler": "app/api/lists.py:archive_dynamic_condition",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "pending"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-PREVIEW",
+      "method": "POST",
+      "path": "/api/v1/lists/dynamic/{list_id}/preview",
+      "handler": "app/api/lists.py:preview_dynamic_list",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-EVALUATE",
+      "method": "POST",
+      "path": "/api/v1/lists/dynamic/{list_id}/evaluate",
+      "handler": "app/api/lists.py:evaluate_dynamic_list",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-MEMBERSHIP",
+      "method": "GET",
+      "path": "/api/v1/lists/dynamic/{list_id}/membership",
+      "handler": "app/api/lists.py:dynamic_membership",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-MEMBERSHIP-HISTORY",
+      "method": "GET",
+      "path": "/api/v1/lists/dynamic/{list_id}/membership/history",
+      "handler": "app/api/lists.py:dynamic_membership_history",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-DYNAMIC-LISTS-EXPORT",
+      "method": "GET",
+      "path": "/api/v1/lists/dynamic/{list_id}/export",
+      "handler": "app/api/lists.py:export_dynamic_list",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-RULES-SCHEMAS",
+      "method": "GET",
+      "path": "/api/v1/rule-schemas",
+      "handler": "app/api/rules.py:list_rule_schemas",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-RULES-LIST",
+      "method": "GET",
+      "path": "/api/v1/rules",
+      "handler": "app/api/rules.py:list_rules",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-RULES-CREATE",
+      "method": "POST",
+      "path": "/api/v1/rules",
+      "handler": "app/api/rules.py:create_rule",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-RULES-SIMULATE",
+      "method": "POST",
+      "path": "/api/v1/rules/simulate",
+      "handler": "app/api/rules.py:simulate_rule",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-RULES-VERSIONS",
+      "method": "GET",
+      "path": "/api/v1/rules/{rule_id}/versions",
+      "handler": "app/api/rules.py:list_rule_versions",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-RULES-VERSION-GET",
+      "method": "GET",
+      "path": "/api/v1/rules/{rule_id}/versions/{version}",
+      "handler": "app/api/rules.py:get_rule_version",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-RULES-VERSION-PATCH",
+      "method": "PATCH",
+      "path": "/api/v1/rules/{rule_id}/versions/{version}",
+      "handler": "app/api/rules.py:patch_rule_version",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-RULES-VERSION-DELETE",
+      "method": "DELETE",
+      "path": "/api/v1/rules/{rule_id}/versions/{version}",
+      "handler": "app/api/rules.py:delete_rule_version",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-RULES-VERSION-ACTIVATE",
+      "method": "POST",
+      "path": "/api/v1/rules/{rule_id}/versions/{version}/activate",
+      "handler": "app/api/rules.py:activate_rule_version",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-RULES-VERSION-RETIRE",
+      "method": "POST",
+      "path": "/api/v1/rules/{rule_id}/versions/{version}/retire",
+      "handler": "app/api/rules.py:retire_rule_version",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-SCORING-REVISIONS",
+      "method": "GET",
+      "path": "/api/v1/scoring/revisions",
+      "handler": "app/api/scoring.py:list_scoring_revisions",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-SCORING-CREATE",
+      "method": "POST",
+      "path": "/api/v1/scoring/revisions",
+      "handler": "app/api/scoring.py:create_scoring_revision",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-SCORING-PATCH",
+      "method": "PATCH",
+      "path": "/api/v1/scoring/revisions/{revision_id}",
+      "handler": "app/api/scoring.py:patch_scoring_revision",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-SCORING-DELETE",
+      "method": "DELETE",
+      "path": "/api/v1/scoring/revisions/{revision_id}",
+      "handler": "app/api/scoring.py:delete_scoring_revision",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-SCORING-ACTIVATE",
+      "method": "POST",
+      "path": "/api/v1/scoring/revisions/{revision_id}/activate",
+      "handler": "app/api/scoring.py:activate_scoring_revision",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-SETTINGS-GET",
+      "method": "GET",
+      "path": "/api/v1/settings",
+      "handler": "app/api/settings.py:get_settings",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-SETTINGS-PATCH",
+      "method": "PATCH",
+      "path": "/api/v1/settings",
+      "handler": "app/api/settings.py:patch_settings",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-USERS-LIST",
+      "method": "GET",
+      "path": "/api/v1/users",
+      "handler": "app/api/users.py:list_users",
+      "auth": "admin",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-USERS-CREATE",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "handler": "app/api/users.py:create_user",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-USERS-PATCH",
+      "method": "PATCH",
+      "path": "/api/v1/users/{user_id}",
+      "handler": "app/api/users.py:patch_user",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-WHITELIST-LIST",
+      "method": "GET",
+      "path": "/api/v1/whitelist",
+      "handler": "app/api/whitelist.py:list_whitelist",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-WHITELIST-CREATE",
+      "method": "POST",
+      "path": "/api/v1/whitelist",
+      "handler": "app/api/whitelist.py:create_whitelist_entry",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-WHITELIST-DELETE",
+      "method": "DELETE",
+      "path": "/api/v1/whitelist/{entry_id}",
+      "handler": "app/api/whitelist.py:delete_whitelist_entry",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-ACTIONS-LIST",
+      "method": "GET",
+      "path": "/api/v1/actions",
+      "handler": "app/api/actions.py:list_actions",
+      "auth": "any",
+      "csrf": "none",
+      "status": "complete"
+    },
+    {
+      "id": "EP-ACTIONS-CREATE",
+      "method": "POST",
+      "path": "/api/v1/actions",
+      "handler": "app/api/actions.py:create_action",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-ACTIONS-APPROVE",
+      "method": "POST",
+      "path": "/api/v1/actions/{action_id}/approve",
+      "handler": "app/api/actions.py:approve_action",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-ACTIONS-REJECT",
+      "method": "POST",
+      "path": "/api/v1/actions/{action_id}/reject",
+      "handler": "app/api/actions.py:reject_action",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    },
+    {
+      "id": "EP-ACTIONS-ROLLBACK",
+      "method": "POST",
+      "path": "/api/v1/actions/{action_id}/rollback",
+      "handler": "app/api/actions.py:rollback_action",
+      "auth": "admin",
+      "csrf": "X-CSRF-Token",
+      "status": "complete"
+    }
+  ],
+  "data_models": [
+    {
+      "id": "MODEL-Source",
+      "name": "Source",
+      "table": "sources",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-ConfigRevision",
+      "name": "ConfigRevision",
+      "table": "config_revisions",
+      "file": "app/database/models.py",
+      "status": "complete"
+    },
+    {
+      "id": "MODEL-EngineHeartbeat",
+      "name": "EngineHeartbeat",
+      "table": "engine_heartbeats",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-JobLease",
+      "name": "JobLease",
+      "table": "job_leases",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-AuditLog",
+      "name": "AuditLog",
+      "table": "audit_logs",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-User",
+      "name": "User",
+      "table": "users",
+      "file": "app/database/models.py",
+      "status": "complete"
+    },
+    {
+      "id": "MODEL-Session",
+      "name": "Session",
+      "table": "sessions",
+      "file": "app/database/models.py",
+      "status": "complete"
+    },
+    {
+      "id": "MODEL-Client",
+      "name": "Client",
+      "table": "clients",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-Domain",
+      "name": "Domain",
+      "table": "domains",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-DnsEvent",
+      "name": "DnsEvent",
+      "table": "dns_events",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-CollectorCheckpoint",
+      "name": "CollectorCheckpoint",
+      "table": "collector_checkpoints",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-CollectionGap",
+      "name": "CollectionGap",
+      "table": "collection_gaps",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-Feed",
+      "name": "Feed",
+      "table": "feeds",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-FeedRun",
+      "name": "FeedRun",
+      "table": "feed_runs",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-Indicator",
+      "name": "Indicator",
+      "table": "indicators",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-RuleVersion",
+      "name": "RuleVersion",
+      "table": "rule_versions",
+      "file": "app/database/models.py",
+      "status": "complete"
+    },
+    {
+      "id": "MODEL-DetectionSignal",
+      "name": "DetectionSignal",
+      "table": "detection_signals",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-Alert",
+      "name": "Alert",
+      "table": "alerts",
+      "file": "app/database/models.py",
+      "status": "complete"
+    },
+    {
+      "id": "MODEL-AlertCorrelation",
+      "name": "AlertCorrelation",
+      "table": "alert_correlations",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-MetricWindow",
+      "name": "MetricWindow",
+      "table": "metric_windows",
+      "file": "app/database/models.py",
+      "status": "complete"
+    },
+    {
+      "id": "MODEL-ClientBaseline",
+      "name": "ClientBaseline",
+      "table": "client_baselines",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-RiskScore",
+      "name": "RiskScore",
+      "table": "risk_scores",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-Incident",
+      "name": "Incident",
+      "table": "incidents",
+      "file": "app/database/models.py",
+      "status": "complete"
+    },
+    {
+      "id": "MODEL-IncidentAlert",
+      "name": "IncidentAlert",
+      "table": "incident_alerts",
+      "file": "app/database/models.py",
+      "status": "complete"
+    },
+    {
+      "id": "MODEL-IncidentNote",
+      "name": "IncidentNote",
+      "table": "incident_notes",
+      "file": "app/database/models.py",
+      "status": "complete"
+    },
+    {
+      "id": "MODEL-Feedback",
+      "name": "Feedback",
+      "table": "feedback",
+      "file": "app/database/models.py",
+      "status": "complete"
+    },
+    {
+      "id": "MODEL-WhitelistEntry",
+      "name": "WhitelistEntry",
+      "table": "whitelist_entries",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-ResponseAction",
+      "name": "ResponseAction",
+      "table": "response_actions",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-ResponseAttempt",
+      "name": "ResponseAttempt",
+      "table": "response_attempts",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-ListRevision",
+      "name": "ListRevision",
+      "table": "list_revisions",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-ListEntry",
+      "name": "ListEntry",
+      "table": "list_entries",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-DynamicListDefinition",
+      "name": "DynamicListDefinition",
+      "table": "dynamic_list_definitions",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-DynamicListConditionRevision",
+      "name": "DynamicListConditionRevision",
+      "table": "dynamic_list_condition_revisions",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-DynamicListMembership",
+      "name": "DynamicListMembership",
+      "table": "dynamic_list_membership",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-DynamicListMembershipHistory",
+      "name": "DynamicListMembershipHistory",
+      "table": "dynamic_list_membership_history",
+      "file": "app/database/models.py",
+      "status": "pending"
+    },
+    {
+      "id": "MODEL-DynamicListEvaluationCursor",
+      "name": "DynamicListEvaluationCursor",
+      "table": "dynamic_list_evaluation_cursors",
+      "file": "app/database/models.py",
+      "status": "pending"
+    }
+  ],
+  "background_jobs": [
+    {
+      "id": "JOB-COLLECT",
+      "name": "collection (collect:{source_id})",
+      "file": "app/scheduler/scheduler.py:_run_collect_source",
+      "trigger": "interval per source",
+      "executor": "collection",
+      "status": "pending"
+    },
+    {
+      "id": "JOB-ANALYZE",
+      "name": "analysis (analyze:{source_id})",
+      "file": "app/scheduler/scheduler.py:_run_analysis_source",
+      "trigger": "interval per source",
+      "executor": "analysis",
+      "status": "pending"
+    },
+    {
+      "id": "JOB-PARTITION-MAINTENANCE",
+      "name": "partition maintenance",
+      "file": "app/scheduler/scheduler.py:_run_partition_maintenance",
+      "trigger": "interval >= 60s",
+      "executor": "analysis",
+      "status": "pending"
+    },
+    {
+      "id": "JOB-LIST-MEMBERSHIP",
+      "name": "dynamic list membership evaluation",
+      "file": "app/scheduler/scheduler.py:_run_list_membership",
+      "trigger": "interval >= 60s per active list",
+      "executor": "list_membership",
+      "status": "pending"
+    }
+  ],
+  "external_integrations": [
+    {
+      "id": "EXT-THREATDNS",
+      "name": "ThreatDNS",
+      "type": "observation source",
+      "file": "app/collector/client.py:ThreatDnsClient",
+      "status": "pending"
+    },
+    {
+      "id": "EXT-IP-SENTINEL",
+      "name": "IP-Sentinel",
+      "type": "IP reputation source",
+      "file": "app/collector/client.py",
+      "status": "pending"
+    },
+    {
+      "id": "EXT-THREAT-INTEL-FEEDS",
+      "name": "Threat intelligence feeds",
+      "type": "feed ingestion",
+      "file": "app/threat_intel/refresh.py",
+      "status": "pending"
+    }
+  ],
+  "config_env_vars": [
+    {
+      "id": "CFG-APP-ENVIRONMENT",
+      "name": "TS_CONFIG__APP__ENVIRONMENT",
+      "type": "non-secret override",
+      "default": "production",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-APP-LOG-LEVEL",
+      "name": "TS_CONFIG__APP__LOG_LEVEL",
+      "type": "non-secret override",
+      "default": "INFO",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-APP-TIMEZONE",
+      "name": "TS_CONFIG__APP__TIMEZONE",
+      "type": "non-secret override",
+      "default": "UTC",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-SOURCE-ID",
+      "name": "TS_CONFIG__SOURCE__ID",
+      "type": "non-secret override",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-SOURCE-BASE-URL",
+      "name": "TS_CONFIG__SOURCE__BASE_URL",
+      "type": "non-secret override",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-SOURCE-VERIFY-TLS",
+      "name": "TS_CONFIG__SOURCE__VERIFY_TLS",
+      "type": "non-secret override",
+      "default": "true",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-SOURCE-INTERNAL-CIDRS",
+      "name": "TS_CONFIG__SOURCE__INTERNAL_CIDRS",
+      "type": "non-secret override",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-COLLECTOR-INTERVAL",
+      "name": "TS_CONFIG__COLLECTOR__INTERVAL_SECONDS",
+      "type": "non-secret override",
+      "default": "10",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-COLLECTOR-PAGE-SIZE",
+      "name": "TS_CONFIG__COLLECTOR__PAGE_SIZE",
+      "type": "non-secret override",
+      "default": "1000",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-COLLECTOR-BATCH-SIZE",
+      "name": "TS_CONFIG__COLLECTOR__BATCH_SIZE",
+      "type": "non-secret override",
+      "default": "500",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-COLLECTOR-TIMEOUT",
+      "name": "TS_CONFIG__COLLECTOR__TIMEOUT_SECONDS",
+      "type": "non-secret override",
+      "default": "15",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-COLLECTOR-RETRY-COUNT",
+      "name": "TS_CONFIG__COLLECTOR__RETRY_COUNT",
+      "type": "non-secret override",
+      "default": "3",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-COLLECTOR-OVERLAP",
+      "name": "TS_CONFIG__COLLECTOR__OVERLAP_SECONDS",
+      "type": "non-secret override",
+      "default": "60",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-ANALYSIS-INTERVAL",
+      "name": "TS_CONFIG__ANALYSIS__INTERVAL_SECONDS",
+      "type": "non-secret override",
+      "default": "60",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-ANALYSIS-LATENESS",
+      "name": "TS_CONFIG__ANALYSIS__LATENESS_SECONDS",
+      "type": "non-secret override",
+      "default": "120",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-BASELINE-DAYS",
+      "name": "TS_CONFIG__BASELINE__DAYS",
+      "type": "non-secret override",
+      "default": "7",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-BASELINE-MIN-COMPLETE-DAYS",
+      "name": "TS_CONFIG__BASELINE__MINIMUM_COMPLETE_DAYS",
+      "type": "non-secret override",
+      "default": "7",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-BASELINE-MIN-EVENTS",
+      "name": "TS_CONFIG__BASELINE__MINIMUM_EVENTS",
+      "type": "non-secret override",
+      "default": "1000",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-RETENTION-RAW-DAYS",
+      "name": "TS_CONFIG__RETENTION__RAW_DAYS",
+      "type": "non-secret override",
+      "default": "30",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-RETENTION-METRICS-DAYS",
+      "name": "TS_CONFIG__RETENTION__METRICS_DAYS",
+      "type": "non-secret override",
+      "default": "180",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-RETENTION-SCORES-DAYS",
+      "name": "TS_CONFIG__RETENTION__SCORES_DAYS",
+      "type": "non-secret override",
+      "default": "365",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-RETENTION-ALERTS-DAYS",
+      "name": "TS_CONFIG__RETENTION__ALERTS_DAYS",
+      "type": "non-secret override",
+      "default": "365",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-RETENTION-AUDIT-DAYS",
+      "name": "TS_CONFIG__RETENTION__AUDIT_DAYS",
+      "type": "non-secret override",
+      "default": "365",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-RESPONSE-MODE",
+      "name": "TS_CONFIG__RESPONSE__MODE",
+      "type": "non-secret override",
+      "default": "disabled",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-RESPONSE-AUTO-IOC",
+      "name": "TS_CONFIG__RESPONSE__AUTO_IOC_ENABLED",
+      "type": "non-secret override",
+      "default": "false",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-RESPONSE-DEFAULT-TTL",
+      "name": "TS_CONFIG__RESPONSE__DEFAULT_TTL_SECONDS",
+      "type": "non-secret override",
+      "default": "3600",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-RESPONSE-MAX-ACTIONS-PER-HOUR",
+      "name": "TS_CONFIG__RESPONSE__MAX_ACTIONS_PER_HOUR",
+      "type": "non-secret override",
+      "default": "10",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-RESPONSE-MAX-ACTIVE-ACTIONS",
+      "name": "TS_CONFIG__RESPONSE__MAX_ACTIVE_ACTIONS",
+      "type": "non-secret override",
+      "default": "100",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-AUTH-SESSION-IDLE",
+      "name": "TS_CONFIG__AUTH__SESSION_IDLE_SECONDS",
+      "type": "non-secret override",
+      "default": "1800",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-AUTH-SESSION-ABSOLUTE",
+      "name": "TS_CONFIG__AUTH__SESSION_ABSOLUTE_SECONDS",
+      "type": "non-secret override",
+      "default": "43200",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-AUTH-COOKIE-SECURE",
+      "name": "TS_CONFIG__AUTH__COOKIE_SECURE",
+      "type": "non-secret override",
+      "default": "true",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-AUTH-LOGIN-ATTEMPTS",
+      "name": "TS_CONFIG__AUTH__LOGIN_ATTEMPTS_PER_MINUTE",
+      "type": "non-secret override",
+      "default": "5",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-API-MAX-PAGE-SIZE",
+      "name": "TS_CONFIG__API__MAX_PAGE_SIZE",
+      "type": "non-secret override",
+      "default": "200",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-API-REQUESTS-PER-MIN",
+      "name": "TS_CONFIG__API__REQUESTS_PER_MINUTE",
+      "type": "non-secret override",
+      "default": "120",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-API-CORS-ORIGINS",
+      "name": "TS_CONFIG__API__CORS_ALLOWED_ORIGINS",
+      "type": "non-secret override",
+      "default": "[]",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-FEATURES-GRAFANA",
+      "name": "TS_CONFIG__FEATURES__GRAFANA",
+      "type": "non-secret override",
+      "default": "false",
+      "status": "pending"
+    },
+    {
+      "id": "CFG-FEATURES-ML",
+      "name": "TS_CONFIG__FEATURES__ML",
+      "type": "non-secret override",
+      "default": "false",
+      "status": "pending"
+    },
+    {
+      "id": "SECRET-ENGINE-DB-URL",
+      "name": "TS_ENGINE_DATABASE_URL",
+      "type": "secret",
+      "status": "pending"
+    },
+    {
+      "id": "SECRET-API-DB-URL",
+      "name": "TS_API_DATABASE_URL",
+      "type": "secret",
+      "status": "pending"
+    },
+    {
+      "id": "SECRET-MIGRATION-DB-URL",
+      "name": "TS_MIGRATION_DATABASE_URL",
+      "type": "secret",
+      "status": "pending"
+    },
+    {
+      "id": "SECRET-THREATDNS-APP-PASSWORD",
+      "name": "TS_THREATDNS_APP_PASSWORD",
+      "type": "secret",
+      "status": "pending"
+    }
+  ],
+  "auth_roles_permissions": [
+    {
+      "id": "ROLE-ADMIN",
+      "name": "admin",
+      "description": "Full mutations on all admin-guarded endpoints and screens",
+      "status": "pending"
+    },
+    {
+      "id": "ROLE-OPERATOR",
+      "name": "operator",
+      "description": "Read access to all screens; may submit alert feedback; cannot mutate config, users, rules, lists, actions, or settings",
+      "status": "pending"
+    }
+  ],
+  "counts": {
+    "screens": 17,
+    "endpoints": 55,
+    "data_models": 36,
+    "background_jobs": 4,
+    "external_integrations": 3,
+    "config_env_vars": 39,
+    "auth_roles": 2
+  }
+}
